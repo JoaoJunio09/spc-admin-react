@@ -1,0 +1,62 @@
+import { Pencil, X } from 'lucide-react';
+
+import '../styles/catechists.css';
+import { useCatechists } from '../hooks/useCatechists';
+import { Utils } from '../../../utils/Utils';
+import Loading from '../../../components/loading';
+
+export default function Catechists() {
+
+	const { catechists, error, loading, fullName, search } = useCatechists();
+
+	if (error) {
+		return <p>{error}</p>;
+	}
+
+	return (
+		<section className="list-catechists">
+			{loading && <Loading />}
+			<div className='box-search'>
+				<input 
+					type="text" 
+					placeholder='Pesquise pelo nome'
+					value={fullName}
+					onChange={(e) => search(e.target.value)}
+				/>
+				<small>
+					{fullName}
+				</small>
+			</div>
+			<div className='box-table'>
+				<table className='table'>
+					<thead>
+						<tr>
+							<th scope='row'>Cód</th>
+							<th scope='row'>Nome</th>
+							<th scope='row'>Etapa</th>
+							<th scope='row'>Paróquia ou Comunidade</th>
+							<th scope='row' className='th-actions'></th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							catechists.map(catechist => (
+								<tr key={catechist.id}>
+									<td>{catechist.id}</td>
+									<td>{`${catechist.firstName} ${catechist.lastName}`}</td>
+									<td>{Utils.formatCommunityOrParish(catechist.communityOrParish)}</td>
+									<td>{Utils.formatStepName(catechist.step.stepName)}</td>
+									<td className='actions'>
+										<Pencil cursor={'pointer'} />
+
+										<X cursor={'pointer'} />
+									</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
+	);
+}
