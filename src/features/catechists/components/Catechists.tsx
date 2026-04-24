@@ -7,7 +7,7 @@ import Loading from '../../../components/loading';
 
 export default function Catechists() {
 
-	const { catechists, error, loading, fullName, search } = useCatechists();
+	const { catechists, error, loading, fullName, search, editCatechist } = useCatechists();
 
 	if (error) {
 		return <p>{error}</p>;
@@ -58,7 +58,7 @@ export default function Catechists() {
 									<td>{Utils.formatStepName(catechist.step.stepName)}</td>
 									<td>{Utils.formatCommunityOrParish(catechist.communityOrParish)}</td>
 									<td className='actions'>
-										<Pencil cursor={'pointer'} />
+										<Pencil cursor={'pointer'} onClick={() => editCatechist(catechist.id)} />
 										<X cursor={'pointer'} />
 									</td>
 								</tr>

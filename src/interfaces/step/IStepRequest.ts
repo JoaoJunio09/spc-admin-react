@@ -1,5 +1,5 @@
 export interface IStepRequest {
-	id?: number,
+	id?: number | null,
 	stepName?: string,
 	communityOrParish?: string
 }

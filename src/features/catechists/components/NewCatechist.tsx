@@ -7,12 +7,13 @@ import { useSaveOrUpdateCatechist } from '../hooks/useSaveOrUpdateCatechist';
 
 export default function NewCatechist() {
 
-	const { 
+	const {
+		catechistId,
 		firstName, setFirstName, 
 		lastName, setLastName, 
 		communityOrParish, setCommunityOrParish, 
-		newStep, setNewStep, 
-		existsStep, setExistsStep,
+		stepName, setStepName, 
+		existsStepId, setExistsStepId,
 		error,
 		saveOrUpdate 
 	} = useSaveOrUpdateCatechist();
@@ -21,6 +22,9 @@ export default function NewCatechist() {
 
 	function displayCatechists(catechists: CatechistSummary[]): string {
 		let msg = '';
+		if (catechists.length === 0) {
+			return 'Não possui Catequista (adicione um)';
+		}
 		for (let i = 0; i < catechists.length; i++) {
 			if (i === 0) {
 				msg += `${catechists[i].firstName}`;
@@ -32,12 +36,16 @@ export default function NewCatechist() {
 		return msg;
 	}
 
+	<p>{error}</p>
+
 	return (
 		<section className='new-catechist'>
 			<div className='box-form'>
 				<form className='form' onSubmit={saveOrUpdate}>
 					<div className='title'>
-						<h1>Adicionar um novo Catequista</h1>
+						<h1>
+							{catechistId === '0' ? 'Adicionar um novo Catequista' : 'Editar o Catequista existente'}
+						</h1>
 					</div>
 					<div className='form-group'>
 						<label htmlFor="text">Nome</label>
@@ -58,7 +66,7 @@ export default function NewCatechist() {
 						/>
 					</div>
 					<div className='form-group'>
-						<label htmlFor="text">Selecione a paróquia ou Comunidade</label>
+						<label htmlFor="text">{catechistId === '0' ? 'Selecione a Paróquia/Comunidade' : 'Paróquia/Comunidade'}</label>
 						<select 
 							name="communityOrParish" 
 							id="communityOrParish"
@@ -71,12 +79,12 @@ export default function NewCatechist() {
 						</select>
 					</div>
 					<div className='form-group'>
-						<label htmlFor="text">Selecione a Etapa</label>
+						<label htmlFor="text">{catechistId === '0' ? 'Selecione a Etapa' : 'Etapa'}</label>
 						<select 
-							name="newStep" 
-							id="newStep"
-							value={newStep}
-							onChange={(e) => setNewStep(e.target.value)}
+							name="stepName" 
+							id="stepName"
+							value={stepName}
+							onChange={(e) => setStepName(e.target.value)}
 						>
 							<option value="">[Selecione a Etapa]</option>
 							<option value="PRIMEIRA_ETAPA">1º Etapa</option>
@@ -87,14 +95,14 @@ export default function NewCatechist() {
 							<option value="CRISMA">Crisma</option>
 						</select>
 
-						<p>ou</p>
+						{catechistId === '0' ? <p>ou</p> : ''}
 
 						<label htmlFor="text">Selecione uma Etapa Existente</label>
 						<select 
-							name="existsStep" 
-							id="existsStep"
-							value={existsStep}
-							onChange={(e) => setExistsStep(e.target.value)}
+							name="existsStepId" 
+							id="existsStepId"
+							value={Number(existsStepId)}
+							onChange={(e) => setExistsStepId(Number(e.target.value))}
 						>
 							<option value="">[Selecione uma Etapa existente]</option>
 							{

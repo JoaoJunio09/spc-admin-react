@@ -21,15 +21,30 @@ async function getAll(params: IParamsCatechistAPI) {
 	}
 }
 
+async function getById(id: number) {
+	const URL = `${BASE_URL}/${id}`;
+	try {
+		const response = api.get(URL, {
+			headers: {
+				'Content-Type': 'application/json'
+			},
+		});
+
+		return (await response).data;
+	}
+	catch (err) {
+		throw err;
+	}
+}
+
 async function create(catechist: CatequistRequest) {
 	try {
+		console.log(catechist);
 		const response = api.post<CatequistRequest>(BASE_URL, catechist, {
 			headers: {
 				'Content-Type': 'application/json'
 			}
 		});
-
-		console.log(catechist);
 
 		return (await response).data;
 	}
@@ -55,6 +70,7 @@ async function update(catechist: CatequistRequest) {
 
 export const CatechistService = {
 	getAll,
+	getById,
 	create,
 	update
 }
