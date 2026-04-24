@@ -4,7 +4,6 @@ import '../styles/catechists.css';
 import { useCatechists } from '../hooks/useCatechists';
 import { Utils } from '../../../utils/Utils';
 import Loading from '../../../components/loading';
-import { Link } from 'react-router-dom';
 
 export default function Catechists() {
 
@@ -60,7 +59,6 @@ export default function Catechists() {
 									<td>{Utils.formatCommunityOrParish(catechist.communityOrParish)}</td>
 									<td className='actions'>
 										<Pencil cursor={'pointer'} />
-
 										<X cursor={'pointer'} />
 									</td>
 								</tr>

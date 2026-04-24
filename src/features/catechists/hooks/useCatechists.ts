@@ -1,27 +1,27 @@
 import { useEffect, useState } from "react";
-import type { Catechists } from "../../../types/catechist/CatechistType";
+import type { CatechistResponse } from "../../../types/catechist/CatechistTypes";
 
 import { CatechistService } from "../../../services/CatechistService";
-import type { ParamsCatechistAPI } from "../../../interfaces/catechist/ParamsCatechistAPI";
+import type { IParamsCatechistAPI } from "../../../interfaces/catechist/IParamsCatechistAPI";
 
 export function useCatechists() {
-	const [catechists, setCatechists] = useState<Catechists>([]);
+	const [catechists, setCatechists] = useState<CatechistResponse[]>([]);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
 	const [fullName, setFullName] = useState('');
 
-	async function loadCatechists(params: ParamsCatechistAPI) {
+	async function loadCatechists(params: IParamsCatechistAPI) {
 		try {
 			setLoading(true);
 			setError(null);
 
-			const data: Catechists = await CatechistService.getAll(params);
+			const data: CatechistResponse[] = await CatechistService.getAll(params);
 			setCatechists(data);
-		}
+		} 
 		catch (err) {
 			setError('Erro ao carregar catequistas');
-		}
+		} 
 		finally {
 			setLoading(false);
 		}
