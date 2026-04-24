@@ -1,0 +1,93 @@
+.new-catechist {
+	height: 100vh;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.title {
+	padding-block: 15px;
+}
+
+.title h1 {
+	font-family: "Roboto", sans-serif;
+	font-size: 2.1rem;
+}
+
+.box-form {
+	
+}
+
+.form {
+	padding: 50px;
+	background-color: rgb(233, 233, 233);
+	border-radius: 30px;
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px;
+}
+
+label {
+	font-family: "Roboto", sans-serif;
+	font-size: .85rem;
+	color: #000000;
+}
+
+input, select, option {
+	height: 40px;
+	border-radius: 10px;
+	border: none;
+	outline: none;
+	padding-left: 10px;
+	font-size: 1.1rem;
+	color: #000;
+}
+
+.box-buttons {
+	display: flex;
+	flex-direction: row;
+	gap: 10px;
+	justify-content: end;
+	padding-inline: 10px;
+	margin-top: 10px;
+}
+
+.box-buttons .button, button {
+	height: 40px;
+	width: 110px;
+	border-radius: 8px;
+	border: transparent;
+	color: #fff;
+	cursor: pointer;
+	font-family: "Roboto", sans-serif;
+	font-size: 1rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	transition: .3s all;
+}
+
+.box-buttons .button {
+	background-color: rgb(129, 129, 129);
+}
+
+.box-buttons .button:hover {
+	background-color: transparent;
+	border: 1px solid rgb(129, 129, 129);
+	color: rgb(129, 129, 129);
+}
+
+.box-buttons button {
+	background-color: rgb(0, 167, 0);
+}
+
+.box-buttons button:hover {
+	background-color: transparent;
+	border: 1px solid rgb(0, 167, 0);
+	color: rgb(0, 167, 0);
+}

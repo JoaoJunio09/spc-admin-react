@@ -1,9 +1,10 @@
-import { Pencil, X } from 'lucide-react';
+import { Pencil, X, Plus } from 'lucide-react';
 
 import '../styles/catechists.css';
 import { useCatechists } from '../hooks/useCatechists';
 import { Utils } from '../../../utils/Utils';
 import Loading from '../../../components/loading';
+import { Link } from 'react-router-dom';
 
 export default function Catechists() {
 
@@ -16,17 +17,28 @@ export default function Catechists() {
 	return (
 		<section className="list-catechists">
 			{loading && <Loading />}
-			<div className='box-search'>
-				<input 
-					type="text" 
-					placeholder='Pesquise pelo nome'
-					value={fullName}
-					onChange={(e) => search(e.target.value)}
-				/>
-				<small>
-					{fullName}
-				</small>
+			<div className='flex-search-button'>
+				<div className='box-search'>
+					<input 
+						type="text" 
+						placeholder='Pesquise pelo nome'
+						value={fullName}
+						onChange={(e) => search(e.target.value)}
+					/>
+					<small className={`${fullName ? 'small-opacity' : 'small-opacity-none'}`}>
+						Resultado para: {fullName}
+					</small>
+				</div>
+				<div className='box-button'>
+					<a href="/catequistas/novo/0">
+						<button type='button'>
+							Novo
+							<Plus />
+						</button>
+					</a>
+				</div>
 			</div>
+			
 			<div className='box-table'>
 				<table className='table'>
 					<thead>
@@ -44,8 +56,8 @@ export default function Catechists() {
 								<tr key={catechist.id}>
 									<td>{catechist.id}</td>
 									<td>{`${catechist.firstName} ${catechist.lastName}`}</td>
-									<td>{Utils.formatCommunityOrParish(catechist.communityOrParish)}</td>
 									<td>{Utils.formatStepName(catechist.step.stepName)}</td>
+									<td>{Utils.formatCommunityOrParish(catechist.communityOrParish)}</td>
 									<td className='actions'>
 										<Pencil cursor={'pointer'} />
 
