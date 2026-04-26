@@ -5,9 +5,9 @@ import { useCatechists } from '../hooks/useCatechists';
 import { Utils } from '../../../utils/Utils';
 import Loading from '../../../components/loading';
 
-export default function Catechists() {
+function Catechists() {
 
-	const { catechists, error, loading, fullName, search, editCatechist } = useCatechists();
+	const { catechists, error, loading, fullName, search, editCatechist, deleteCatechist } = useCatechists();
 
 	if (error) {
 		return <p>{error}</p>;
@@ -29,7 +29,7 @@ export default function Catechists() {
 					</small>
 				</div>
 				<div className='box-button'>
-					<a href="/catequistas/novo/0">
+					<a href="/catequistas/0">
 						<button type='button'>
 							Novo
 							<Plus />
@@ -50,23 +50,24 @@ export default function Catechists() {
 						</tr>
 					</thead>
 					<tbody>
-						{
-							catechists.map(catechist => (
-								<tr key={catechist.id}>
-									<td>{catechist.id}</td>
-									<td>{`${catechist.firstName} ${catechist.lastName}`}</td>
-									<td>{Utils.formatStepName(catechist.step.stepName)}</td>
-									<td>{Utils.formatCommunityOrParish(catechist.communityOrParish)}</td>
-									<td className='actions'>
-										<Pencil cursor={'pointer'} onClick={() => editCatechist(catechist.id)} />
-										<X cursor={'pointer'} />
-									</td>
-								</tr>
-							))
-						}
+						{catechists.map(catechist => (
+							<tr key={catechist.id}>
+								<td>{catechist.id}</td>
+								<td>{`${catechist.firstName} ${catechist.lastName}`}</td>
+								<td>{Utils.formatStepName(catechist.step.stepName)}</td>
+								<td>{Utils.formatCommunityOrParish(catechist.communityOrParish)}</td>
+								<td className='actions'>
+									<Pencil cursor={'pointer'} onClick={() => editCatechist(catechist.id)} />
+									<X cursor={'pointer'} onClick={() => deleteCatechist(catechist.id)} />
+								</td>
+							</tr>
+						))}
 					</tbody>
 				</table>
+				<p>{catechists.length === 0 ? 'Não possui nenhum Catequista cadastrado' : ''}</p>
 			</div>
 		</section>
 	);
 }
+
+export default Catechists;

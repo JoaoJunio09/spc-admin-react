@@ -1,8 +1,8 @@
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useState } from "react";
 import type { IStepResponse } from "../../../interfaces/step/IStepResponse";
 import { StepService } from "../../../services/StepService";
 
-export function useLoadSteps() {
+function useLoadSteps() {
 
 	const [steps, setSteps] = useState<IStepResponse[] | null>(null);
 	const [error, setError] = useState<string | null>(null);
@@ -27,3 +27,5 @@ export function useLoadSteps() {
 		steps
 	}
 }
+
+export default useLoadSteps;

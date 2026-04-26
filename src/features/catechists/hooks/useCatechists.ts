@@ -7,19 +7,36 @@ import { useNavigate } from "react-router-dom";
 
 export function useCatechists() {
 	const [catechists, setCatechists] = useState<CatechistResponse[]>([]);
+	const [fullName, setFullName] 		= useState('');
 	const [loading, setLoading] 			= useState(false);
 	const [error, setError] 					= useState<string | null>(null);
-	const [fullName, setFullName] 		= useState('');
 
 	const navigate = useNavigate();
 
 	function editCatechist(id: number) {
 		try {
-			navigate(`/catequistas/novo/${id}`);
+			navigate(`/catequistas/${id}`);
 		}
 		catch (err) {
 			setError('Erro ao tentar editar Catequista');
 			navigate('/catequistas');
+		}
+	}
+
+	async function deleteCatechist(id: number) {
+		try {
+			if (Number.isNaN(id) || id === null) {
+				setError('ID inválido');
+				return;
+			}
+
+			setError(null);
+			await CatechistService.delete(id);
+
+			setCatechists(catechists.filter(catechist => catechist.id !== id));
+		}
+		catch (error) {
+			setError('Erro ao deletar Catequista');
 		}
 	}
 
@@ -54,6 +71,7 @@ export function useCatechists() {
 		loading,
 		fullName,
 		search,
-		editCatechist
+		editCatechist,
+		deleteCatechist
 	};
 }

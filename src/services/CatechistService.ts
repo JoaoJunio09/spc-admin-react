@@ -24,7 +24,7 @@ async function getAll(params: IParamsCatechistAPI) {
 async function getById(id: number) {
 	const URL = `${BASE_URL}/${id}`;
 	try {
-		const response = api.get(URL, {
+		const response = api.get<CatechistResponse>(URL, {
 			headers: {
 				'Content-Type': 'application/json'
 			},
@@ -39,7 +39,6 @@ async function getById(id: number) {
 
 async function create(catechist: CatequistRequest) {
 	try {
-		console.log(catechist);
 		const response = api.post<CatequistRequest>(BASE_URL, catechist, {
 			headers: {
 				'Content-Type': 'application/json'
@@ -68,9 +67,20 @@ async function update(catechist: CatequistRequest) {
 	}
 }
 
+async function deleteCatechist(id: number) {
+	const URL = `${BASE_URL}/${id}`;
+	try {
+		await api.delete(URL, {});
+	}
+	catch (err) {
+		throw err;
+	}
+}
+
 export const CatechistService = {
 	getAll,
 	getById,
 	create,
-	update
+	update,
+	delete: deleteCatechist
 }

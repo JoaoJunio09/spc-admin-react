@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Masses from "./pages/Masses";
 import CatechistsPage from "./pages/CatechistsPage";
-import NewCatechistPage from "./pages/NewCatechistPage";
+import CatechistFormPage from "./pages/CatechistFormPage";
 
 export default function RoutesApp() {
 	return (
@@ -11,7 +11,7 @@ export default function RoutesApp() {
 				<Route path="/" element={<Home />} />
 				<Route path="/missas" element={<Masses />} />
 				<Route path="/catequistas" element={<CatechistsPage />} />
-				<Route path="/catequistas/novo/:catechistId" element={<NewCatechistPage />} />
+				<Route path="/catequistas/:catechistId" element={<CatechistFormPage />} />
 			</Routes>
 		</BrowserRouter>
 	);

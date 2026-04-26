@@ -5,5 +5,5 @@ export interface ICatechistRequest {
 	firstName: string,
 	lastName: string,
 	communityOrParish: string,
-	step: StepRequest
+	step?: StepRequest | null
 }
